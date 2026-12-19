@@ -221,3 +221,12 @@ the game's threads there, leaving the window open on a dead frame.
 `src/title_exit.cpp` defines both functions in the project, which takes
 precedence over the SDK's exports, and hard-exits the way closing the window
 does. No SDK change is needed, so prebuilt SDKs work too.
+
+Local multiplayer works with a controller per player. The game expects every
+player who joins to have a signed-in profile, and the pinned SDK signs in
+player 1 only. `src/local_profiles.cpp` (the same technique as the exit fix)
+signs in a local profile named "Player N" for slots 2 to 4 once a controller
+has been connected there; player 1 is unchanged. Menus follow the controller
+that pressed Start on the title screen, as on the console, so the first
+controller to press Start is player 1. Players are numbered in the order the
+controllers connected.

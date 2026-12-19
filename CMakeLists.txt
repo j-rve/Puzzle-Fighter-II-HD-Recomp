@@ -14,6 +14,7 @@ include(generated/rexglue.cmake)
 set(PUZZLEFIGHTER_SOURCES
     src/main.cpp
     src/title_exit.cpp
+    src/local_profiles.cpp
 )
 
 if(WIN32)
